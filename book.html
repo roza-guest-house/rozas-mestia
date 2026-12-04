@@ -226,13 +226,6 @@
       padding-top: 1.15rem;
     }
 
-    .intro-grid {
-      display: grid;
-      gap: 0.75rem;
-      grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.7fr);
-      align-items: end;
-    }
-
     .eyebrow {
       margin: 0;
       color: rgba(45,58,47,0.72);
@@ -258,55 +251,6 @@
       color: var(--slate);
       font-size: 0.9rem;
       line-height: 1.55;
-    }
-
-    .mini-value-box {
-      border-radius: 1.2rem;
-      border: 1px solid rgba(45,58,47,0.12);
-      background: rgba(255,255,255,0.96);
-      box-shadow: 0 10px 24px rgba(18,26,20,0.05);
-      padding: 0.78rem 0.9rem;
-    }
-
-    .mini-value-box p {
-      margin: 0;
-    }
-
-    .mini-value-lead {
-      margin-top: 0.24rem;
-      color: var(--forest);
-      font-size: 0.92rem;
-      font-weight: 700;
-      line-height: 1.35;
-    }
-
-    .value-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.42rem;
-      margin-top: 0.6rem;
-    }
-
-    .value-item {
-      display: inline-flex;
-      align-items: center;
-      border-radius: 999px;
-      border: 1px solid rgba(45,58,47,0.1);
-      background: rgba(255,255,255,0.9);
-      padding: 0.45rem 0.7rem;
-    }
-
-    .value-item strong {
-      display: inline;
-      color: var(--forest);
-      font-size: 0.72rem;
-      line-height: 1.2;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .value-item span {
-      display: none;
     }
 
     .booking-shell {
@@ -1609,7 +1553,6 @@
     }
 
     @media (max-width: 1139px) {
-      .intro-grid,
       .search-grid,
       .group-stay-panel,
       .summary-strip,
@@ -1752,37 +1695,8 @@
 
   <main id="main-content" class="page-shell">
     <section class="page-intro">
-      <div class="intro-grid">
-        <div>
-          <p class="eyebrow">Book direct</p>
-          <h1 class="page-title">Book direct in Mestia.</h1>
-          <p class="page-copy">Search dates, compare live room options, and confirm directly with Roza's Guest House.</p>
-        </div>
-
-        <div class="mini-value-box">
-          <p class="eyebrow">Book direct</p>
-          <p class="mini-value-lead">See your saving against the listed public rate. Instant confirmation number.</p>
-        </div>
-      </div>
-
-      <div class="value-strip">
-        <div class="value-item">
-          <strong>Save when booking direct</strong>
-          <span>See live prices for your dates and guest count.</span>
-        </div>
-        <div class="value-item">
-          <strong>Instant confirmation number</strong>
-          <span>Your reservation is confirmed when you receive a booking reference.</span>
-        </div>
-        <div class="value-item">
-          <strong>Direct with Roza</strong>
-          <span>Compare room layouts, bed choices and optional breakfast.</span>
-        </div>
-        <div class="value-item">
-          <strong>WhatsApp help</strong>
-          <span>Direct help stays available as a fallback if you need it.</span>
-        </div>
-      </div>
+      <h1 class="page-title">Book your stay in Mestia</h1>
+      <p class="page-copy">Choose your room and pay at the property. No deposit is required.</p>
     </section>
 
     <form id="availability-form" class="booking-shell">
@@ -1798,7 +1712,7 @@
           <div>
             <p class="eyebrow">Step 1</p>
             <h2 class="section-title">Search your stay</h2>
-            <p class="section-copy">Choose dates and guests to load live availability for your stay.</p>
+            <p id="stay-date-guidance" class="section-copy">Choose dates and guests for a stay of up to 30 nights.</p>
           </div>
           <span class="section-tag">Live availability</span>
         </div>
@@ -1815,7 +1729,7 @@
 
           <label class="field-group">
             <span class="field-label">Check-out</span>
-            <input id="check_out" name="check_out" type="date" class="field-input" required />
+            <input id="check_out" name="check_out" aria-describedby="stay-date-guidance availability-result" type="date" class="field-input" required />
           </label>
 
           <label class="field-group">
@@ -2057,7 +1971,7 @@
       </div>
     </div>
 
-    <p class="page-footnote">Website bookings save with Roza's fixed website booking times of 15:00 check-in and 11:00 check-out. WhatsApp remains available if you need help before or after booking.</p>
+    <p class="page-footnote">Check-in is from 15:00 and check-out is by 11:00. For other arrival times, please contact Roza on WhatsApp.</p>
   </main>
 
   <!-- Legacy QA contract: Booking.com price <s> values remain struck through; the visible label now states the rate-plan basis. -->
@@ -2423,7 +2337,7 @@
 
       const nights = Math.round((checkOutDate.getTime() - checkInDate.getTime()) / 86400000);
       if (nights > PUBLIC_MAX_STAY_NIGHTS) {
-        return `Online booking currently supports stays up to ${PUBLIC_MAX_STAY_NIGHTS} nights. Please continue on WhatsApp for longer stays.`;
+        return `The maximum online stay is ${PUBLIC_MAX_STAY_NIGHTS} nights. Choose an earlier check-out or contact Roza on WhatsApp for a longer stay.`;
       }
 
       const latestCheckIn = addDays(today, PUBLIC_MAX_LOOKAHEAD_DAYS);
@@ -2871,7 +2785,7 @@
         } else if (guestCount === 4) {
           bedSetupHelper.textContent = "For 4 guests, compare the Peak Cottage with complete two-room combinations.";
         } else if (guestCount === 3) {
-          bedSetupHelper.textContent = "For 3 guests, Best available or Triple / Family keeps results aligned with valid 3-guest room options.";
+          bedSetupHelper.textContent = "Choose Best available or Triple / Family to see stays for three.";
         } else {
           bedSetupHelper.textContent = "Optional preference. Search only returns available room options that fit your dates and guest count.";
         }
@@ -3529,8 +3443,25 @@
       availabilityProducts.innerHTML = "";
     }
 
+    const guestRoomSummaries = {
+      CLASSIC_2: "Mountain-view room for up to two, with a shared bathroom.",
+      PEAKMV_2: "Mountain-view room for up to two, with a private bathroom.",
+      PEAKMV_3: "Mountain-view triple room with a private bathroom.",
+      PEAKBAL_2: "Private balcony and ensuite bathroom for up to two guests.",
+      PEAKBAL_3: "Triple room with a private balcony and ensuite bathroom.",
+      COTTAGE_4: "Private cottage for up to four, with a double room and a twin room."
+    };
+
+    function withGuestRoomCopy(room) {
+      if (!room || !Object.hasOwn(guestRoomSummaries, room.productId)) return room;
+      const bedSummary = room.bedSummary === "Double or twin preference matched where valid"
+        ? "Double or twin, subject to availability"
+        : room.bedSummary;
+      return { ...room, productSummary: guestRoomSummaries[room.productId], bedSummary };
+    }
+
     function normalizeGroupCombinationProduct(combination) {
-      const rooms = Array.isArray(combination && combination.rooms) ? combination.rooms : [];
+      const rooms = Array.isArray(combination && combination.rooms) ? combination.rooms.map(withGuestRoomCopy) : [];
       const roomCount = Math.max(1, Number(combination && combination.roomCount || rooms.length || 1));
       const guestCount = Math.max(1, Number(combination && combination.totalGuests || getCurrentStaySearchState().guests || 1));
       return {
@@ -3578,6 +3509,8 @@
         result.products = result.combinations.map(normalizeGroupCombinationProduct);
         result.availableProductCount = result.products.length;
         result.unavailableProductCount = 0;
+      } else if (result && Array.isArray(result.products)) {
+        result.products = result.products.map(withGuestRoomCopy);
       }
       return result;
     }
@@ -4280,12 +4213,12 @@
       let message = "";
 
       if (result && result.recoveryNeeded) {
-        message = `Your booking is confirmed. Confirmation number: ${bookingId}. Please save this confirmation number; your confirmation email should follow shortly.`;
+        message = `Your booking is confirmed. Confirmation number: ${bookingId}. Please save this number for arrival. You can use it even if your confirmation email is delayed.`;
       } else if (confirmation.status === "sent") {
         message = `Booking confirmed. Confirmation number: ${bookingId}. We sent your confirmation email to ${email}.`;
       } else if (confirmation.status === "pending" || confirmation.status === "queued" || confirmation.status === "deferred") {
         message = confirmation.error
-          ? `Booking confirmed. Confirmation number: ${bookingId}. Your email confirmation is pending for staff follow-up, so please save this number for your arrival.`
+          ? `Booking confirmed. Confirmation number: ${bookingId}. Your confirmation email is delayed. Please save this number for arrival. You can contact Roza on WhatsApp if you need a copy.`
           : `Booking confirmed. Confirmation number: ${bookingId}. Your email confirmation should follow shortly. Please save this number for your arrival.`;
       } else if (confirmation.status === "failed") {
         message = `Booking confirmed. Confirmation number: ${bookingId}. We could not send the confirmation email right now, so please save this number and contact us on WhatsApp if needed.`;
@@ -4309,9 +4242,10 @@
 
     function validateForm() {
       const state = getCurrentStaySearchState();
-      if (!state.checkIn || !state.checkOut) {
-        return "Please complete all required stay details before checking availability.";
-      }
+      if (!state.checkIn) return "Choose a check-in date.";
+      if (!state.checkOut) return "Choose a check-out date.";
+      const dateError = validatePublicStayDateBounds(state.checkIn, state.checkOut);
+      if (dateError) return dateError;
       if (isGroupStaySelected()) {
         const groupSize = Number(state.guests);
         if (!Number.isInteger(groupSize) || groupSize < 6) {
@@ -4321,9 +4255,9 @@
           return `Online group booking currently supports up to ${PUBLIC_MAX_GROUP_GUESTS} guests. Please continue on WhatsApp for a larger group.`;
         }
       } else if (!state.guests) {
-        return "Please complete all required stay details before checking availability.";
+        return "Select the number of guests before checking availability.";
       }
-      return validatePublicStayDateBounds(state.checkIn, state.checkOut);
+      return "";
     }
 
     function validateWebsiteForm() {
@@ -4640,19 +4574,17 @@
     }
 
     function syncCheckOutMin() {
-      if (!checkIn || !checkOut || !checkIn.value) return;
+      if (!checkIn || !checkOut) return;
       const checkInDate = parseIsoDate(checkIn.value);
-      if (!checkInDate) return;
+      if (!checkInDate) {
+        checkOut.removeAttribute("min");
+        checkOut.removeAttribute("max");
+        return;
+      }
       const nextDay = addDays(checkInDate, 1);
       const maxCheckOut = addDays(checkInDate, PUBLIC_MAX_STAY_NIGHTS);
       checkOut.min = toLocalIso(nextDay);
       checkOut.max = toLocalIso(maxCheckOut);
-      if (checkOut.value && checkOut.value <= checkIn.value) {
-        checkOut.value = "";
-      }
-      if (checkOut.value && parseIsoDate(checkOut.value) && parseIsoDate(checkOut.value).getTime() > maxCheckOut.getTime()) {
-        checkOut.value = "";
-      }
     }
 
     function setDateDefaults() {
@@ -4720,6 +4652,8 @@
       if (guestCountry) guestCountry.value = "";
       if (guestEmail) guestEmail.value = "";
       if (guestNotes) guestNotes.value = "";
+      checkIn.value = "";
+      checkOut.value = "";
       setDateDefaults();
       resetBookingState();
       setFeedback("", "");
@@ -4733,7 +4667,10 @@
       syncCheckOutMin();
       resetBookingState();
       renderCategoryPreference();
-      if (isGroupStaySelected()) {
+      const dateError = checkIn.value && checkOut.value && validatePublicStayDateBounds(checkIn.value, checkOut.value);
+      if (dateError) {
+        setAvailabilityResult(dateError, "error");
+      } else if (isGroupStaySelected()) {
         setAvailabilityResult("One booking for your whole group", "info", "Enter the exact number of guests, then choose Check group options to compare complete live room combinations.");
       }
       setFeedback("", "");
