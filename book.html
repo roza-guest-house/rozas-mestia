@@ -322,7 +322,7 @@
     .search-grid {
       display: grid;
       gap: 0.65rem;
-      grid-template-columns: minmax(0, 1.08fr) minmax(0, 1.08fr) minmax(7rem, 0.62fr) minmax(0, 0.9fr) minmax(10.6rem, 0.86fr);
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 1.08fr) minmax(7rem, 0.62fr) minmax(0, 0.9fr);
       align-items: end;
       margin-top: 0.75rem;
     }
@@ -1563,7 +1563,7 @@
         grid-template-columns: 1fr;
       }
 
-      .search-grid .booking-button {
+      #availability-check {
         width: 100%;
       }
 
@@ -1753,8 +1753,6 @@
               <select id="bed_setup" name="bed_setup" class="field-select"></select>
             </span>
           </label>
-
-          <button id="availability-check" type="button" class="booking-button">Check availability</button>
         </div>
 
         <div id="group-stay-panel" class="group-stay-panel hidden">
@@ -1770,6 +1768,7 @@
         </div>
 
         <div class="search-actions">
+          <button id="availability-check" type="button" class="booking-button">Check availability</button>
           <button id="reset-search" type="button" class="booking-button-secondary">Reset</button>
           <button id="whatsapp-submit" type="button" class="booking-button-whatsapp">Need help on WhatsApp?</button>
           <span id="bed-setup-helper" class="helper-copy">Optional preference. Search only returns available room options that fit your dates and guest count.</span>
@@ -2653,7 +2652,7 @@
       if (availabilityCheck && !availabilityBusy) {
         const idleLabel = isGroupStay ? "Check group options" : "Check availability";
         availabilityCheck.dataset.idleLabel = idleLabel;
-        availabilityCheck.textContent = idleLabel;
+        if (availabilityCheck.textContent !== idleLabel) availabilityCheck.textContent = idleLabel;
       }
     }
 
